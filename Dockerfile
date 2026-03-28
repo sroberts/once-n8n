@@ -1,3 +1,5 @@
+# syntax=docker/dockerfile:1
+
 ARG NODE_VERSION=24.13.1
 ARG N8N_VERSION=latest
 
@@ -8,8 +10,10 @@ FROM node:${NODE_VERSION}-alpine AS builder
 
 ARG N8N_VERSION
 
-RUN apk add --no-cache python3 make g++ \
-    && npm install -g n8n@${N8N_VERSION} \
+RUN apk add --no-cache python3 make g++
+
+RUN --mount=type=cache,target=/root/.npm \
+    npm install -g n8n@${N8N_VERSION} \
     && npm rebuild sqlite3 isolated-vm -g
 
 # ---------------------------------------------------------------------------
