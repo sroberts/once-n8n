@@ -1,0 +1,16 @@
+#!/bin/sh
+# Once post-restore hook
+# Restores the SQLite backup snapshot after Once restores the /storage volume.
+set -e
+
+DB_FILE="/storage/database.sqlite"
+BACKUP_FILE="/storage/database.sqlite.backup"
+
+if [ -f "$BACKUP_FILE" ]; then
+  echo "Restoring SQLite database from backup snapshot..."
+  cp "$BACKUP_FILE" "$DB_FILE"
+  rm -f "$BACKUP_FILE"
+  echo "Database restored."
+else
+  echo "No backup snapshot found — using database as-is."
+fi

@@ -1,0 +1,15 @@
+#!/bin/sh
+# Once pre-backup hook
+# Creates a safe SQLite snapshot so the backup captures a consistent state.
+set -e
+
+DB_FILE="/storage/database.sqlite"
+BACKUP_FILE="/storage/database.sqlite.backup"
+
+if [ -f "$DB_FILE" ]; then
+  echo "Creating SQLite online backup..."
+  sqlite3 "$DB_FILE" ".backup '$BACKUP_FILE'"
+  echo "Backup snapshot created at $BACKUP_FILE"
+else
+  echo "No SQLite database found at $DB_FILE — skipping snapshot."
+fi
